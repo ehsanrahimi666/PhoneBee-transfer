@@ -1,12 +1,12 @@
 """Write the supporting data workbooks (Data S1 and Data S2), each with a README sheet.
 
-Inputs : TABLE_DIR   outputs of analysis_revision.py and compute_cost.py
+Inputs : TABLE_DIR   outputs of analysis.py, compute_cost.py, run_comparison.py and partition_overlap.py
          PART_DIR    partition files (phonebee_folds.csv, phonebee_gt_boxes_xyxy.json, camera_trap_membership.csv,
                      gbif_membership.csv, gbif_reference_disjoint.txt)
          STATE       state.json of the revision run (pseudo-labels of the GBIF reference set)
          GBIF_DIR    outputs of gbif_provenance.py
 Outputs: Data_S1_results.xlsx and Data_S2_partitions.xlsx in OUT_DIR
-Usage  : python make_data_workbooks.py TABLE_DIR PART_DIR STATE GBIF_DIR OUT_DIR
+Usage  : python data_workbooks.py TABLE_DIR PART_DIR STATE GBIF_DIR OUT_DIR
 """
 import json
 import sys
@@ -83,7 +83,21 @@ s1.append(("contrasts", con))
 var = json.loads((TAB / "T3b_variation.json").read_text())
 var_rows = [(k, v) for k, v in var.items() if not isinstance(v, dict)]
 var_rows += [(f"fold_mean_fold{int(k) + 1}", v) for k, v in var["fold_means"].items()]
+rc = json.loads((TAB / "run_comparison_summary.json").read_text())
+e30, e60 = rc["epoch30"], rc["epoch60_runs_without_early_stop"]
+var_rows += [("run_to_run_epoch30_rms_per_run", e30["rms_single_run"]),
+             ("run_to_run_epoch30_positive_differences", e30["n_positive"]),
+             ("epoch60_comparison_runs", e60["epoch60"]["n"]),
+             ("epoch60_comparison_mean_diff", e60["epoch60"]["mean_diff"]),
+             ("epoch60_comparison_sd_per_run", e60["epoch60"]["sd_single_run"]),
+             ("epoch60_comparison_runs_epoch30_sd_per_run", e60["epoch30"]["sd_single_run"]),
+             ("max_abs_lr_difference_epochs_1_30", rc["max_abs_lr_difference_epochs_1_30"]),
+             ("epochs_completed_run1_min", rc["epochs_completed_run1_min"])]
 s1.append(("variation", pd.DataFrame(var_rows, columns=["quantity", "value"])))
+rbr = fold1(cfg(pd.read_csv(TAB / "run_comparison_by_run.csv")))
+s1.append(("run_comparison", rbr))
+s1.append(("run_variation_by_epoch", pd.read_csv(TAB / "run_variation_by_epoch.csv")))
+s1.append(("aux_partition_overlap", pd.read_csv(TAB / "auxiliary_partition_overlap.csv")))
 s1.append(("convergence", cfg(pd.read_csv(TAB / "T_convergence.csv")).rename(
     columns={"fold0": "fold1", "fold1": "fold2", "fold2": "fold3"})))
 s1.append(("compute_cost", cfg(pd.read_csv(TAB / "T_compute_cost.csv"))))
@@ -130,7 +144,31 @@ readme1 = [
     ("variation", "sd_fold_means, sd_config_means, residual_sd",
      "SD of fold means, of configuration means, and residual configuration x fold SD (fixed protocol)", "proportion"),
     ("variation", "run_to_run_epoch30_*", "Differences in mAP@0.5 after 30 epochs between two training runs with "
-     "identical settings; sd_per_run = SD of differences / sqrt(2)", "proportion"),
+     "identical settings (run 2 minus run 1); sd_per_run = SD of differences / sqrt(2); rms_per_run = root-mean-square "
+     "difference / sqrt(2), which includes the mean difference", "proportion"),
+    ("variation", "epoch60_comparison_*", "The same comparison after 60 epochs for the runs in which early stopping was "
+     "not triggered in run 1, and after 30 epochs for the same runs", "count, proportion"),
+    ("variation", "max_abs_lr_difference_epochs_1_30, epochs_completed_run1_min",
+     "Largest difference in learning rate between the two runs at epochs 1-30 (all parameter groups and runs), and "
+     "fewest epochs completed by a run-1 run", "learning rate, epochs"),
+    ("run_comparison", "config, fold, epochs_run1, epochs_run2",
+     "Fine-tuning run (initialization and held-out fold) and number of epochs completed in each training run",
+     "-, epochs"),
+    ("run_comparison", "max_abs_lr_difference_epochs_1_30, lr_pg0_epoch1, lr_pg0_epoch30",
+     "Largest learning-rate difference between the runs at epochs 1-30, and the learning rate at epochs 1 and 30",
+     "learning rate"),
+    ("run_comparison", "mAP50_epoch30_run1, mAP50_epoch30_run2, difference_run2_minus_run1",
+     "mAP@0.5 on the held-out fold after 30 epochs in each run and their difference", "proportion"),
+    ("run_variation_by_epoch", "epoch, n, mean_diff, sd_single_run, rms_single_run",
+     "Run 2 minus run 1 differences in held-out mAP@0.5 after each epoch completed by all 21 runs: mean, SD / "
+     "sqrt(2) and root-mean-square / sqrt(2)", "epochs, count, proportion"),
+    ("run_variation_by_epoch", "median_abs_diff, max_abs_diff, n_positive",
+     "Median and largest absolute difference, and number of positive differences", "proportion, count"),
+    ("aux_partition_overlap", "source, smaller_subset, partition, larger_subset",
+     "Auxiliary source, smaller subset, its training or validation partition, and the larger subset compared", "-"),
+    ("aux_partition_overlap", "n_images, train_in_larger, val_in_larger, absent_from_larger",
+     "Images of that partition, and how many of them are training images, validation images or absent in the "
+     "larger subset", "count"),
     ("convergence", "epochs_to_080_mean_curve, fold1..fold3",
      "First epoch at which mAP@0.5 on the held-out fold reached 0.80 (mean curve and each fold)", "epochs"),
     ("compute_cost", "pretrain_units, saved_units",

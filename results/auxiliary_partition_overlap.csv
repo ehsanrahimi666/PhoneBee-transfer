@@ -1,0 +1,13 @@
+source,smaller_subset,partition,larger_subset,n_images,train_in_larger,val_in_larger,absent_from_larger
+camera_trap,N500,train,N2000,425,200,225,0
+camera_trap,N500,val,N2000,75,0,75,0
+camera_trap,N500,train,N5000,425,0,425,0
+camera_trap,N500,val,N5000,75,0,75,0
+camera_trap,N2000,train,N5000,1700,1250,450,0
+camera_trap,N2000,val,N5000,300,0,300,0
+gbif,N500,train,N2000,425,200,225,0
+gbif,N500,val,N2000,75,0,75,0
+gbif,N500,train,N5000,425,0,425,0
+gbif,N500,val,N5000,75,0,75,0
+gbif,N2000,train,N5000,1700,1250,450,0
+gbif,N2000,val,N5000,300,0,300,0

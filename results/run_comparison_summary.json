@@ -1,0 +1,93 @@
+{
+ "n_runs": 21,
+ "max_abs_lr_difference_epochs_1_30": 0.0,
+ "epochs_completed_run1_min": 33,
+ "epochs_completed_run1_max": 60,
+ "epochs_completed_run2": [
+  60
+ ],
+ "run2_settings_identical_across_runs": true,
+ "run2_settings_varying": [],
+ "run2_settings": {
+  "epochs": 60,
+  "patience": 0,
+  "batch": 16,
+  "imgsz": 1280,
+  "seed": 42,
+  "deterministic": true,
+  "optimizer": "auto",
+  "lr0": 0.01,
+  "lrf": 0.01,
+  "momentum": 0.937,
+  "weight_decay": 0.0005,
+  "warmup_epochs": 3.0,
+  "warmup_momentum": 0.8,
+  "warmup_bias_lr": 0.1,
+  "cos_lr": false,
+  "close_mosaic": 10,
+  "mosaic": 1.0,
+  "mixup": 0.0,
+  "fliplr": 0.5,
+  "hsv_h": 0.015,
+  "hsv_s": 0.7,
+  "hsv_v": 0.4,
+  "degrees": 0.0,
+  "translate": 0.1,
+  "scale": 0.5,
+  "amp": true,
+  "rect": false,
+  "nbs": 64,
+  "workers": 4
+ },
+ "epoch30": {
+  "n": 21,
+  "mean_diff": 0.007744761904761921,
+  "sd_single_run": 0.013075839097176075,
+  "rms_single_run": 0.013886196297728474,
+  "median_abs_diff": 0.011699999999999933,
+  "max_abs_diff": 0.040140000000000065,
+  "n_positive": 14
+ },
+ "epochs_21_to_shortest": {
+  "first_epoch": 21,
+  "last_epoch": 33,
+  "mean_diff_min": -0.005048095238095251,
+  "mean_diff_max": 0.007744761904761921,
+  "sd_single_run_min": 0.008368140445989745,
+  "sd_single_run_max": 0.018870356369814798,
+  "sd_single_run_median": 0.013075839097176075
+ },
+ "epoch60_runs_without_early_stop": {
+  "runs": [
+   "coco_fold0",
+   "coco_fold1",
+   "coco_fold2",
+   "gbif500_fold1",
+   "gbif2000_fold2",
+   "gbif5000_fold0",
+   "gbif5000_fold2",
+   "ct500_fold2",
+   "ct2000_fold1",
+   "ct2000_fold2",
+   "ct5000_fold0"
+  ],
+  "epoch60": {
+   "n": 11,
+   "mean_diff": -0.004922727272727276,
+   "sd_single_run": 0.007722190810196997,
+   "rms_single_run": 0.008144184483979409,
+   "median_abs_diff": 0.004009999999999958,
+   "max_abs_diff": 0.032930000000000015,
+   "n_positive": 3
+  },
+  "epoch30": {
+   "n": 11,
+   "mean_diff": 0.006978181818181823,
+   "sd_single_run": 0.015043330023030757,
+   "rms_single_run": 0.01516826951237353,
+   "median_abs_diff": 0.009399999999999964,
+   "max_abs_diff": 0.03999000000000008,
+   "n_positive": 8
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "upload_type": "software",
+  "title": "PhoneBee-transfer: code, data and trained models for the study \"External Imagery for Automated Honeybee–Flower Monitoring: When Does Transfer Work?\"",
+  "creators": [
+    {
+      "name": "Rahimi, Ehsan",
+      "affiliation": "Agricultural Research Institute, Gyeongkuk National University, Andong, Republic of Korea",
+      "orcid": "0000-0002-8401-472X"
+    },
+    {
+      "name": "Jung, Chuleui",
+      "affiliation": "Department of Plant Medical, Gyeongkuk National University, Andong, Republic of Korea"
+    }
+  ],
+  "description": "<p>Code, data partitions, annotated video frames, training logs and settings, saved model outputs, results and trained YOLO26n weights for the study \"External Imagery for Automated Honeybee–Flower Monitoring: When Does Transfer Work?\". The study fine-tunes YOLO26n detectors on 333 annotated frames of a smartphone video of honeybee-like flower visitors on a flowering <i>Delosperma</i> mat (PhoneBee), after auxiliary pre-training on GBIF occurrence photographs or on an insect camera-trap dataset, evaluates direct transfer between the three domains, and tests the role of object scale by sliced inference. The workbooks Data S1 (results) and Data S2 (data partitions, annotations and image identifiers) are in the folder workbooks. GBIF images are not redistributed; they can be retrieved through the occurrence keys listed in the data folder.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "pollinator monitoring",
+    "object detection",
+    "transfer learning",
+    "domain shift",
+    "small-object detection",
+    "Apis mellifera"
+  ],
+  "version": "1.1"
+}
